@@ -1,0 +1,80 @@
+body {
+  background-image: linear-gradient(rgb(22, 51, 75), rgb(20, 37, 51));
+  height: 100vh;
+  color: white;
+  font-family: sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+button {
+  background-color: transparent;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+img {
+  width: 300px;
+  height: auto;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+}
+
+#bellow-cover {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  margin: 10mm 0mm 5mm 0mm;
+}
+
+#buttun-cointainer {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.button {
+  font-size: 1.2em;
+}
+
+.button-nav {
+  font-size: 2.2em;
+}
+
+.button-biggest {
+  font-size: 3em;
+}
+
+#playlist-title {
+  display: flex;
+  justify-content: center;
+  margin: 0mm 0mm 10mm 0mm;
+}
+
+#song-name {
+  font-size: 1.5em;
+  font-weight: bolder;
+}
+
+.weakColor {
+  color: rgb(140, 148, 154);
+}
+
+.progress-bar {
+  background-color: rgb(140, 148, 154);
+  height: 3px;
+  border-radius: 15px;
+  margin-bottom: 10mm;
+}
+
+.current-progress {
+  background-color: white;
+  height: inherit;
+  width: 50%;
+  border-radius: inherit;
+}
