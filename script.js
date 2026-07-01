@@ -142,6 +142,12 @@ function nextOrRepeat() {
   }
 }
 
+function toHHMMSS(originalNumber) {
+  let hours = Math.floor(originalNumber / 3600);
+  let minutes = Math.floor((originalNumber - hours * 3600) / 60);
+  let seconds = Math.floor(originalNumber - hours * 3600 - minutes * 60);
+}
+
 function updateCurrentTime() {
   songTime.innerText = formatTime(song.currentTime);
 }
