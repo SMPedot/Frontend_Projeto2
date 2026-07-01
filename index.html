@@ -13,23 +13,30 @@
   <body>
     <div class="card-msc">
       <h4 id="playlist-title">Evolve</h4>
-      <img id="cover" alt="Disc Cover" />
+      <img id="cover" alt="Disc Cover."></img>
       <audio id="audio"></audio>
       <div id="bellow-cover">
         <div>
           <div id="song-name">Nome da música</div>
-          <div class="weakColor">Twenty One Pilots</div>
+          <div id="band-name" class="weakColor">Nome da banda</div>
         </div>
         <button class="button weakColor"><i class="bi bi-heart"></i></button>
       </div>
-      <div class="progress-bar">
-        <div class="current-progress"></div>
+      <div id ="progressContainer">
+        <div id="progress-bar">
+          <div id="current-progress"></div>
+        </div>
+        <div id="time-box">
+          <div id="song-time">00:00</div>
+          <div id="total-time">00:00</div>
+        </div>
       </div>
+      
       <div id="buttun-cointainer">
         <button id="shuffle" class="button">
           <i class="bi bi-shuffle"></i>
         </button>
-        <button id="prev" class="button button-nav">
+        <button id="previous" class="button button-nav">
           <i class="bi bi-skip-start-fill"></i>
         </button>
         <button id="play" class="button button-biggest">

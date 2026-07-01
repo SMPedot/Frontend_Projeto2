@@ -40,6 +40,7 @@ img {
 
 .button {
   font-size: 1.2em;
+  cursor: pointer;
 }
 
 .button-nav {
@@ -65,16 +66,31 @@ img {
   color: rgb(140, 148, 154);
 }
 
-.progress-bar {
+#progress-bar {
   background-color: rgb(140, 148, 154);
   height: 3px;
   border-radius: 15px;
-  margin-bottom: 10mm;
 }
 
-.current-progress {
+#current-progress {
+  --progress: 0%;
   background-color: white;
   height: inherit;
-  width: 50%;
+  width: var(--progress);
   border-radius: inherit;
+}
+
+#progressContainer {
+  cursor: pointer;
+}
+
+.button-active {
+  color: rgba(9, 124, 48, 0.829);
+}
+
+#time-box {
+  display: flex;
+  justify-content: space-between;
+  font-size: smaller;
+  margin-top: 0.5em;
 }
