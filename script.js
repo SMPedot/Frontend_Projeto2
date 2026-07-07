@@ -5,6 +5,7 @@ const cover = document.getElementById("cover");
 const play = document.getElementById("play");
 const next = document.getElementById("next");
 const previous = document.getElementById("previous");
+const likeButton = document.getElementById("like");
 const currentProgress = document.getElementById("current-progress");
 const progressContainer = document.getElementById("progressContainer");
 const shuffleButton = document.getElementById("shuffle");
@@ -16,24 +17,31 @@ const Ride = {
   songName: "Ride",
   artist: "Twenty One Pilots",
   file: "Twenty_One_Pilots_Ride",
+  liked: false,
 };
 
 const Stressed_Out = {
   songName: "Stressed Out",
   artist: "Twenty One Pilots",
   file: "Twenty_One_Pilots_Stressed_Out",
+  liked: false,
 };
 
 const Heathens = {
   songName: "Heathens",
   artist: "Twenty One Pilots",
   file: "Twenty_One_Pilots_Heathens",
+  liked: false,
 };
 
 let isPlaying = false;
 let isShuffled = false;
 let RepeatOn = false;
-const originalPlaylist = [Ride, Stressed_Out, Heathens];
+const originalPlaylist = JSON.parse(localStorage.getItem("playlist")) ?? [
+  Ride,
+  Stressed_Out,
+  Heathens,
+];
 let sortedPlaylist = [...originalPlaylist];
 let index = 0;
 
@@ -59,11 +67,24 @@ function playPauseDecider() {
   }
 }
 
+function likeButtonRender() {
+  if (sortedPlaylist[index].liked === true) {
+    likeButton.querySelector(".bi").classList.remove("bi-heart");
+    likeButton.querySelector(".bi").classList.add("bi-heart-fill");
+    likeButton.classList.add("button-active");
+  } else {
+    likeButton.querySelector(".bi").classList.add("bi-heart");
+    likeButton.querySelector(".bi").classList.remove("bi-heart-fill");
+    likeButton.classList.remove("button-active");
+  }
+}
+
 function initializeSong() {
   cover.src = `images/${sortedPlaylist[index].file}.jpg`;
   song.src = `songs/${sortedPlaylist[index].file}.mp3`;
   songName.innerText = sortedPlaylist[index].songName;
   bandName.innerText = sortedPlaylist[index].artist;
+  likeButtonRender();
 }
 
 function previousSong() {
@@ -86,9 +107,10 @@ function nextSong() {
   playSong();
 }
 
-function updateProgressBar() {
+function updateProgress() {
   const barWidth = (song.currentTime / song.duration) * 100;
   currentProgress.style.setProperty("--progress", `${barWidth}%`);
+  songTime.innerText = toHHMMSS(song.currentTime);
 }
 
 function jumpTo(event) {
@@ -144,26 +166,36 @@ function nextOrRepeat() {
 
 function toHHMMSS(originalNumber) {
   let hours = Math.floor(originalNumber / 3600);
-  let minutes = Math.floor((originalNumber - hours * 3600) / 60);
-  let seconds = Math.floor(originalNumber - hours * 3600 - minutes * 60);
-}
+  let min = Math.floor((originalNumber - hours * 3600) / 60);
+  let secs = Math.floor(originalNumber - hours * 3600 - min * 60);
 
-function updateCurrentTime() {
-  songTime.innerText = formatTime(song.currentTime);
+  return `${hours.toString().padStart(2, `0`)}:${min.toString().padStart(2, `0`)}:${secs.toString().padStart(2, `0`)}`;
 }
 
 function updateTotalTime() {
-  totalTime.innerText = formatTime(song.duration);
+  totalTime.innerText = toHHMMSS(song.duration);
+}
+
+function likeButtonClicked() {
+  if (sortedPlaylist[index].liked === false) {
+    sortedPlaylist[index].liked = true;
+  } else {
+    sortedPlaylist[index].liked = false;
+  }
+  likeButtonRender();
+  localStorage.setItem("playlist", JSON.stringify(sortedPlaylist));
 }
 
 initializeSong();
+localStorage.setItem("playlist", JSON.stringify(sortedPlaylist));
 
 play.addEventListener("click", playPauseDecider);
 previous.addEventListener("click", previousSong);
 next.addEventListener("click", nextSong);
-song.addEventListener("timeupdate", updateProgressBar);
+song.addEventListener("timeupdate", updateProgress);
 song.addEventListener("ended", nextOrRepeat);
 song.addEventListener("loadedmetadata", updateTotalTime);
 progressContainer.addEventListener("click", jumpTo);
 shuffleButton.addEventListener("click", shuffleButtonClicked);
 repeatButton.addEventListener("click", repeatButtonClicked);
+likeButton.addEventListener("click", likeButtonClicked);
