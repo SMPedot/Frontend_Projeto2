@@ -11,43 +11,65 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div class="card-msc">
-      <h4 id="playlist-title">Evolve</h4>
-      <img id="cover" alt="Disc Cover."></img>
+    <main class="player-card">
+      <header class="player-header">
+        <h4 class="playlist-title">Evolve</h4>
+      </header>
+      <figure class="cover-figure">
+        <img id="cover" class="cover" alt="Capa do álbum atual" />
+      </figure>
       <audio id="audio"></audio>
-      <div id="bellow-cover">
+      <section class="bellow-cover">
         <div>
-          <div id="song-name">Nome da música</div>
+          <div id="song-name" class="song-name">Nome da música</div>
           <div id="band-name" class="weakColor">Nome da banda</div>
         </div>
-        <button id="like" class="button weakColor"><i class="bi bi-heart"></i></button>
-      </div>
-      <div id ="progressContainer">
-        <div id="progress-bar">
-          <div id="current-progress"></div>
+        <button id="like" class="button weakColor" aria-label="Curtir música">
+          <i class="bi bi-heart"></i>
+        </button>
+      </section>
+      <section class="progress-section" aria-label="Progresso da música">
+        <div id="progressContainer" class="progressContainer">
+          <div class="progress-bar">
+            <div id="current-progress" class="current-progress"></div>
+          </div>
         </div>
-        <div id="time-box">
+        <div class="time-box">
           <div id="song-time">00:00:00</div>
           <div id="total-time">00:00:00</div>
         </div>
-      </div>
-      
-      <div id="buttun-cointainer">
-        <button id="shuffle" class="button">
+      </section>
+
+      <footer
+        class="buttun-cointainer"
+        role="group"
+        aria-label="Controles de reprodução"
+      >
+        <button id="shuffle" class="button" aria-label="Modo aleatório">
           <i class="bi bi-shuffle"></i>
         </button>
-        <button id="previous" class="button button-nav">
+        <button
+          id="previous"
+          class="button button-nav"
+          aria-label="Música anterior"
+        >
           <i class="bi bi-skip-start-fill"></i>
         </button>
-        <button id="play" class="button button-biggest">
+        <button
+          id="play"
+          class="button button-biggest"
+          aria-label="Reproduzir ou pausar"
+        >
           <i class="bi bi-play-circle-fill"></i>
         </button>
-        <button id="next" class="button button-nav">
+        <button id="next" class="button button-nav" aria-label="Próxima música">
           <i class="bi bi-skip-end-fill"></i>
         </button>
-        <button id="repeat" class="button"><i class="bi bi-repeat"></i></button>
-      </div>
-    </div>
+        <button id="repeat" class="button" aria-label="Repetir música">
+          <i class="bi bi-repeat"></i>
+        </button>
+      </footer>
+    </main>
     <script src="script.js"></script>
   </body>
 </html>

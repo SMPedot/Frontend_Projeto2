@@ -15,7 +15,7 @@ button {
   cursor: pointer;
 }
 
-img {
+.cover {
   width: 300px;
   height: auto;
   border-radius: 2px;
@@ -23,7 +23,11 @@ img {
   align-items: center;
 }
 
-#bellow-cover {
+.cover-figure {
+  margin: 0;
+}
+
+.bellow-cover {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
@@ -31,7 +35,7 @@ img {
   margin: 10mm 0mm 5mm 0mm;
 }
 
-#buttun-cointainer {
+.buttun-cointainer {
   display: flex;
   flex-direction: row;
   justify-content: space-around;
@@ -51,13 +55,13 @@ img {
   font-size: 3em;
 }
 
-#playlist-title {
+.playlist-title {
   display: flex;
   justify-content: center;
   margin: 0mm 0mm 10mm 0mm;
 }
 
-#song-name {
+.song-name {
   font-size: 1.5em;
   font-weight: bolder;
 }
@@ -66,13 +70,13 @@ img {
   color: rgb(140, 148, 154);
 }
 
-#progress-bar {
+.progress-bar {
   background-color: rgb(140, 148, 154);
   height: 3px;
   border-radius: 15px;
 }
 
-#current-progress {
+.current-progress {
   --progress: 0%;
   background-color: white;
   height: inherit;
@@ -80,7 +84,7 @@ img {
   border-radius: inherit;
 }
 
-#progressContainer {
+.progressContainer {
   cursor: pointer;
 }
 
@@ -88,7 +92,7 @@ img {
   color: rgba(9, 124, 48, 0.829);
 }
 
-#time-box {
+.time-box {
   display: flex;
   justify-content: space-between;
   font-size: smaller;
